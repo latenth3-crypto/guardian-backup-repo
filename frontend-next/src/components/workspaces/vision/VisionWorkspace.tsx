@@ -3,11 +3,12 @@
 import { useEffect, useState } from "react";
 import { useAuroraStore } from "@/store/useAuroraStore";
 import { WorkspaceShell } from "../WorkspaceShell";
+import { ContinuousVisionTab } from "./ContinuousVisionTab";
 import { SkyWaterViewer } from "./SkyWaterViewer";
 import { VisionImageTab } from "./VisionImageTab";
 import { VisionVideoTab } from "./VisionVideoTab";
 
-type VisionTab = "image" | "video" | "water";
+type VisionTab = "image" | "video" | "water" | "continuous";
 
 export function VisionWorkspace() {
   const modelCatalog = useAuroraStore((s) => s.authoritative.modelCatalog);
@@ -84,6 +85,19 @@ export function VisionWorkspace() {
             >
               SkyWater segmentation (Exp)
             </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === "continuous"}
+              onClick={() => setActiveTab("continuous")}
+              className={`min-h-[30px] cursor-pointer border px-3 py-1 text-xs font-medium transition-colors ${
+                activeTab === "continuous"
+                  ? "aurora-glass-active text-[var(--aurora-text-primary)]"
+                  : "border-white/[0.08] text-[var(--aurora-text-secondary)] hover:text-[var(--aurora-text-primary)]"
+              }`}
+            >
+              Continuous stream
+            </button>
           </div>
 
           <span className="aurora-mono text-[10px] text-[var(--aurora-text-muted)]">
@@ -154,6 +168,7 @@ export function VisionWorkspace() {
             mediaLimits={mediaLimits}
           />
         )}
+        {activeTab === "continuous" && <ContinuousVisionTab />}
       </div>
     </WorkspaceShell>
   );
