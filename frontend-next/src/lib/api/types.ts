@@ -1286,3 +1286,245 @@ export interface GisRevisionEntry {
   recorded_at: string;
   snapshot: GisRevisionSnapshot;
 }
+
+// ---------------------------------------------------------------------------
+// Continuous Video & Intelligence Ledger (`/api/video/continuous*`)
+// ---------------------------------------------------------------------------
+
+export type ContinuousVideoSourceKind = "recorded" | "webcam" | "emulated";
+export type CameraSourceKind = ContinuousVideoSourceKind | "physical_drone";
+
+export type ContinuousVideoAnalysisMode =
+  | "classification"
+  | "urban"
+  | "water"
+  | "combined";
+
+export type ContinuousVideoStorageMode = "session" | "permanent";
+
+export type ContinuousVideoBackendStatus =
+  | "starting"
+  | "running"
+  | "stopping"
+  | "stopped"
+  | "ended"
+  | "unavailable"
+  | "failed";
+
+export type ContinuousConnectionState =
+  | "DISCONNECTED"
+  | "CONNECTING"
+  | "CONNECTED"
+  | "RECONNECTING"
+  | "FAILED";
+
+export interface ContinuousVideoStartParams {
+  source: ContinuousVideoSourceKind;
+  sample_fps?: number;
+  delay_ms?: number;
+  drop_every?: number;
+  disconnect_after?: number;
+  mode?: ContinuousVideoAnalysisMode;
+  urban_fps?: number;
+  water_fps?: number;
+  storage?: ContinuousVideoStorageMode;
+  evidence?: boolean;
+  analysis_enabled?: boolean;
+}
+
+export interface ContinuousVideoStartResponse {
+  id: string;
+  session_id: string;
+  storage: ContinuousVideoStorageMode;
+}
+
+export interface ContinuousVideoFrame {
+  sequence: number;
+  received_utc: string;
+  frame_id: string;
+  media_seconds: number | null;
+  age_ms: number;
+  jpeg: string;
+}
+
+export type UrbanClass = "person" | "car" | "motorcycle" | "bus" | "truck";
+export type UrbanBoundingBox = [number, number, number, number];
+
+export interface UrbanDetection {
+  label: UrbanClass;
+  confidence: number;
+  xyxy: UrbanBoundingBox;
+  track_id: number | null;
+}
+
+export interface UrbanRetainedTrack {
+  track_id: number;
+  label: UrbanClass;
+  last_seen_age_seconds: number;
+}
+
+export interface UrbanResult {
+  kind: "urban_detection";
+  is_simulated: false;
+  model: "YOLOX-Nano";
+  model_sha256: string;
+  execution_provider: "CPUExecutionProvider";
+  width: number;
+  height: number;
+  inference_ms: number;
+  detections: UrbanDetection[];
+  visible_counts: Partial<Record<UrbanClass, number>>;
+  tracks_started: number;
+  retained_tracks: UrbanRetainedTrack[];
+}
+
+export interface ContinuousWaterResult {
+  kind: "continuous_water_segmentation";
+  is_simulated: false;
+  validation: "experimental";
+  model: ModelInfo;
+  mask: BinaryMask;
+  preview: MaskPreview;
+  visible_water_percent: number;
+  inference_ms: number;
+  limitations: string[];
+}
+
+export type ContinuousClassificationResult = Omit<ImageResult, "limitations"> & {
+  limitations?: string[];
+};
+
+export type ContinuousPredictionResult =
+  | ContinuousClassificationResult
+  | UrbanResult
+  | ContinuousWaterResult;
+
+export interface ContinuousPrediction<
+  TResult extends ContinuousPredictionResult = ContinuousPredictionResult,
+> {
+  origin: "REAL MODEL";
+  review_status: "UNREVIEWED";
+  source: string;
+  source_id: string;
+  sequence: number;
+  frame_id: string;
+  received_utc: string;
+  media_seconds: number | null;
+  latency_ms: number;
+  result: TResult;
+  jpeg?: string;
+}
+
+export interface ContinuousModelRun<
+  TResult extends ContinuousPredictionResult = ContinuousPredictionResult,
+> {
+  target_fps: number;
+  inference_fps: number;
+  completed: number;
+  prediction: ContinuousPrediction<TResult> | null;
+  error: string | null;
+}
+
+export interface ContinuousCombinedModels {
+  urban?: ContinuousModelRun<UrbanResult>;
+  water?: ContinuousModelRun<ContinuousWaterResult>;
+}
+
+export interface ContinuousVideoSnapshot {
+  source: string;
+  source_id: string;
+  status: ContinuousVideoBackendStatus;
+  session_id: string | null;
+  analysis_enabled: boolean;
+  active: boolean;
+  recording_sha256: string | null;
+  transport_drops: number;
+  fps: number;
+  inference_fps: number;
+  dropped: number;
+  error: string | null;
+  inference_error: string | null;
+  prediction: ContinuousPrediction | null;
+  models: ContinuousCombinedModels | null;
+  frame: ContinuousVideoFrame | null;
+}
+
+export interface ContinuousAnalysisToggleResponse {
+  analysis_enabled: boolean;
+}
+
+export interface LedgerSettings {
+  default_storage: ContinuousVideoStorageMode;
+  permanent_available: boolean;
+  retention_days: number;
+  session_expiry_seconds: number;
+  memory_events: number;
+  saved_events_per_session: number;
+  evidence_enabled: boolean;
+  evidence_max_snapshots: number;
+  evidence_max_bytes: number;
+  pending: number;
+  lost_events: number;
+  storage_error: string | null;
+}
+
+export interface LedgerSessionMetadata {
+  id: string;
+  source_id: string;
+  source: string;
+  storage?: ContinuousVideoStorageMode;
+  mode: ContinuousVideoAnalysisMode;
+  started_at: string;
+  ended_at: string | null;
+  status: string;
+}
+
+export interface LedgerEvent {
+  id: string;
+  session_id: string;
+  source_id: string;
+  source: string;
+  type: string;
+  timestamp: string;
+  frame_id: string | null;
+  received_utc: string | null;
+  media_seconds: number | null;
+  model: string | null;
+  data: Record<string, unknown>;
+}
+
+export interface LedgerPage<T> {
+  items: T[];
+  next_offset: number | null;
+}
+
+export interface LedgerSessionListParams {
+  source?: string;
+  limit?: number;
+  offset?: number;
+}
+
+export interface LedgerEventListParams {
+  source?: string;
+  model?: string;
+  event_type?: string;
+  since?: string;
+  until?: string;
+  limit?: number;
+  offset?: number;
+}
+
+export interface LedgerSessionEventsParams {
+  model?: string;
+  event_type?: string;
+  since?: string;
+  until?: string;
+  limit?: number;
+  offset?: number;
+}
+
+export interface LedgerSessionExport {
+  schema_version: 1;
+  session: LedgerSessionMetadata;
+  events: LedgerEvent[];
+}

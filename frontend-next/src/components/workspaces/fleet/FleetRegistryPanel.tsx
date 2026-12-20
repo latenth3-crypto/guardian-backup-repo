@@ -849,7 +849,7 @@ export function FleetRegistryPanel({
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="text-[11px] font-medium uppercase tracking-wide text-[var(--aurora-text-muted)]">
-                      [SIM] Linked Work Items
+                      [SIM] Linked Tasks
                     </span>
                     {assignedMissionTasksState.stale && (
                       <span className="aurora-mono rounded border border-amber-400/40 bg-amber-500/12 px-1.5 py-0.5 text-[10px] text-amber-200">
@@ -867,7 +867,7 @@ export function FleetRegistryPanel({
                         type="button"
                         disabled={assignedMissionTasksState.loading}
                         onClick={() => void fetchGisTasks(assignedMissionId)}
-                        className="aurora-mono cursor-pointer border border-white/12 px-2 py-0.5 text-[10px] text-[var(--aurora-text-secondary)] hover:text-white disabled:opacity-45"
+                        className="cursor-pointer border border-white/12 px-2 py-0.5 text-[11px] font-medium text-[var(--aurora-text-secondary)] hover:text-white disabled:opacity-45"
                       >
                         {assignedMissionTasksState.loading
                           ? "Syncing..."
@@ -881,7 +881,7 @@ export function FleetRegistryPanel({
                         }}
                         className="cursor-pointer text-[11px] font-medium text-[var(--aurora-text-secondary)] hover:text-[var(--aurora-text-primary)] hover:underline"
                       >
-                        Manage in Mission Management →
+                        Manage in Missions →
                       </button>
                     </div>
                   )}
@@ -889,7 +889,7 @@ export function FleetRegistryPanel({
 
                 {!assignedMissionId ? (
                   <p className="text-[11px] text-[var(--aurora-text-muted)]">
-                    Unassigned at mission level. Assign this UAV to a mission first, then manage linked work items in Mission Management.
+                    Unassigned at mission level. Assign this drone to a mission first, then manage linked tasks in Missions.
                   </p>
                 ) : assignedMissionTasksState.error ? (
                   <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#ffb8bf]">
@@ -900,7 +900,7 @@ export function FleetRegistryPanel({
                     <button
                       type="button"
                       onClick={() => void fetchGisTasks(assignedMissionId)}
-                      className="aurora-mono cursor-pointer border border-white/20 px-2 py-0.5 text-[10px] uppercase text-white"
+                      className="cursor-pointer border border-white/20 px-2 py-0.5 text-[11px] font-medium text-white"
                     >
                       Retry sync
                     </button>
@@ -908,11 +908,11 @@ export function FleetRegistryPanel({
                 ) : assignedMissionTasksState.loading &&
                   assignedMissionTasksState.items.length === 0 ? (
                   <p className="text-[11px] text-[var(--aurora-text-muted)]">
-                    Loading work items for {assignedMissionId}...
+                    Loading tasks for {assignedMissionId}...
                   </p>
                 ) : linkedFictionalTasks.length === 0 ? (
                   <p className="text-[11px] text-[var(--aurora-text-muted)]">
-                    No work items on {assignedMissionId} are currently linked to {selectedUav.display_name}.
+                    No tasks on {assignedMissionId} are currently linked to {selectedUav.display_name}.
                   </p>
                 ) : (
                   <ul className="space-y-1">

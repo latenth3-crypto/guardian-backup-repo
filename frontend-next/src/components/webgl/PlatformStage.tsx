@@ -32,8 +32,8 @@ function createOperationsDeckMaps(): {
   const rctx = roughCanvas.getContext("2d");
 
   if (cctx && rctx) {
-    // Deep matte graphite base
-    cctx.fillStyle = "#080b10";
+    // Deep-space graphite base
+    cctx.fillStyle = "#0b1018";
     cctx.fillRect(0, 0, size, size);
 
     // Matte composite surface roughness (~0.66 base)
@@ -54,9 +54,9 @@ function createOperationsDeckMaps(): {
       rctx.fillRect(px, py, 14, 1.5);
     }
 
-    // Restrained architectural 2x2 graphite panel divisions per tile repeat
+    // Restrained architectural 2x2 deep-space panel divisions per tile repeat
     const step = size / 2;
-    cctx.strokeStyle = "#121722";
+    cctx.strokeStyle = "#162130";
     cctx.lineWidth = 1.75;
     rctx.strokeStyle = "#cfcfcf";
     rctx.lineWidth = 2.5;
@@ -83,8 +83,8 @@ function createOperationsDeckMaps(): {
       rctx.stroke();
     }
 
-    // Faint inset structural hairline border inside each tile panel
-    cctx.strokeStyle = "rgba(130, 160, 200, 0.045)";
+    // Faint inset structural aerospace-blue hairline border inside each tile panel
+    cctx.strokeStyle = "rgba(131, 185, 220, 0.065)";
     cctx.lineWidth = 1;
     for (let gx = 0; gx < size; gx += step) {
       for (let gy = 0; gy < size; gy += step) {
@@ -149,30 +149,30 @@ export function PlatformStage({ qualityTier }: PlatformStageProps) {
   return (
     <>
       {/* Subtle deep-space distance falloff starting well past swarm & platform core */}
-      <fog attach="fog" args={["#030408", 15, 38]} />
+      <fog attach="fog" args={["#080A0D", 16, 40]} />
 
-      {/* Baked One-Shot Aerospace Rim IBL for UAV Bevel Separation & Graphite Deck Micro-Catch */}
+      {/* Baked One-Shot Aerospace Rim IBL for UAV Bevel Separation & Deep-Space Deck */}
       <Environment resolution={128} frames={1}>
         <Lightformer
           form="rect"
-          intensity={1.55}
-          color="#c8dcff"
+          intensity={1.45}
+          color="#dce6f2"
           scale={[16, 3.8, 1]}
           position={[0, 7.5, 1.5]}
           rotation={[Math.PI / 2, 0, 0]}
         />
         <Lightformer
           form="rect"
-          intensity={1.35}
-          color="#4d9aff"
+          intensity={1.05}
+          color="#28618D"
           scale={[11, 3, 1]}
           position={[-7.5, 2.4, -5.0]}
           target={[0, 0, 0]}
         />
         <Lightformer
           form="rect"
-          intensity={0.9}
-          color="#6f96cc"
+          intensity={0.85}
+          color="#83B9DC"
           scale={[10, 3, 1]}
           position={[7.5, 1.8, -3.5]}
           target={[0, 0, 0]}
@@ -180,7 +180,7 @@ export function PlatformStage({ qualityTier }: PlatformStageProps) {
         <Lightformer
           form="rect"
           intensity={0.28}
-          color="#132138"
+          color="#173B5C"
           scale={[18, 12, 1]}
           position={[0, -5, 0]}
           rotation={[-Math.PI / 2, 0, 0]}

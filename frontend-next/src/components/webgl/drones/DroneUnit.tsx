@@ -68,7 +68,6 @@ export function DroneUnit({
   const swarmPhase: SwarmPhase = useAuroraStore((s) => s.swarmPhase);
   const hoveredDroneId = useAuroraStore((s) => s.hoveredDroneId);
   const selectedDroneId = useAuroraStore((s) => s.selectedDroneId);
-  const reducedMotion = useAuroraStore((s) => s.reducedMotion);
   const setHoveredDrone = useAuroraStore((s) => s.setHoveredDrone);
   const selectDrone = useAuroraStore((s) => s.selectDrone);
 
@@ -78,51 +77,66 @@ export function DroneUnit({
 
   const assets = useMemo(() => getSharedDroneAssets(), []);
 
-  // Per-drone PBR materials calibrated for dark aerospace void IBL lighting
+  // Per-drone PBR materials calibrated for industrial Graphite / Carbon aerospace finish
   const materials = useMemo(() => {
     const matteBody = new THREE.MeshStandardMaterial({
-      color: "#171d27",
-      metalness: 0.46,
-      roughness: 0.42,
-      envMapIntensity: 1.15,
+      color: "#202326",
+      metalness: 0.22,
+      roughness: 0.56,
+      envMapIntensity: 1.05,
       transparent: true,
       opacity: 0,
     });
     const darkTrim = new THREE.MeshStandardMaterial({
-      color: "#252e3f",
-      metalness: 0.72,
-      roughness: 0.28,
-      envMapIntensity: 1.25,
-      transparent: true,
-      opacity: 0,
-    });
-    const machinedAlloy = new THREE.MeshStandardMaterial({
-      color: "#3b475c",
-      metalness: 0.88,
-      roughness: 0.22,
-      envMapIntensity: 1.35,
-      transparent: true,
-      opacity: 0,
-    });
-    const bladeCarbon = new THREE.MeshStandardMaterial({
-      color: "#1e2430",
-      metalness: 0.38,
-      roughness: 0.34,
+      color: "#303438",
+      metalness: 0.28,
+      roughness: 0.48,
       envMapIntensity: 1.1,
       transparent: true,
       opacity: 0,
     });
-    const lensOptic = new THREE.MeshStandardMaterial({
-      color: "#0b1e38",
-      metalness: 0.92,
-      roughness: 0.08,
-      emissive: "#1f62b5",
-      emissiveIntensity: 0.45,
-      envMapIntensity: 1.4,
+    const armGunmetal = new THREE.MeshStandardMaterial({
+      color: "#45494B",
+      metalness: 0.42,
+      roughness: 0.36,
+      envMapIntensity: 1.18,
       transparent: true,
       opacity: 0,
     });
-    return { matteBody, darkTrim, machinedAlloy, bladeCarbon, lensOptic };
+    const machinedAlloy = new THREE.MeshStandardMaterial({
+      color: "#777B7C",
+      metalness: 0.68,
+      roughness: 0.26,
+      envMapIntensity: 1.28,
+      transparent: true,
+      opacity: 0,
+    });
+    const bladeCarbon = new THREE.MeshStandardMaterial({
+      color: "#171B1E",
+      metalness: 0.16,
+      roughness: 0.38,
+      envMapIntensity: 1.0,
+      transparent: true,
+      opacity: 0,
+    });
+    const lensOptic = new THREE.MeshStandardMaterial({
+      color: "#0b0e11",
+      metalness: 0.9,
+      roughness: 0.08,
+      emissive: "#1a2026",
+      emissiveIntensity: 0.18,
+      envMapIntensity: 1.35,
+      transparent: true,
+      opacity: 0,
+    });
+    return {
+      matteBody,
+      darkTrim,
+      armGunmetal,
+      machinedAlloy,
+      bladeCarbon,
+      lensOptic,
+    };
   }, []);
 
   useEffect(() => {
@@ -180,7 +194,7 @@ export function DroneUnit({
 
     if (!basePosRef.current) {
       basePosRef.current = new THREE.Vector3(desiredX, desiredY, desiredZ);
-    } else if (isInteractive && !reducedMotion) {
+    } else if (isInteractive) {
       basePosRef.current.x = THREE.MathUtils.damp(
         basePosRef.current.x,
         desiredX,
@@ -208,7 +222,7 @@ export function DroneUnit({
     let z = basePosRef.current.z;
 
     // Subtle independent hover breathing when propellers are spinning
-    if (!reducedMotion && m.rotorSpeed > 0.05) {
+    if (m.rotorSpeed > 0.05) {
       const hoverAmp = m.rotorSpeed * (isSelected ? 0.028 : 0.052);
       y += Math.sin(t * 1.45 + definition.phaseOffset) * hoverAmp;
       x += Math.cos(t * 0.85 + definition.phaseOffset) * hoverAmp * 0.36;
@@ -223,24 +237,24 @@ export function DroneUnit({
       TMP_POS.y = root.position.y - 0.14;
       TMP_MAT.lookAt(TMP_POS, root.position, UP_VEC);
       TMP_QUAT.setFromRotationMatrix(TMP_MAT);
-      airframe.quaternion.slerp(TMP_QUAT, reducedMotion ? 1 : Math.min(1, delta * 5.2));
+      airframe.quaternion.slerp(TMP_QUAT, Math.min(1, delta * 5.2));
     } else {
       const dispersalArc = s > 0.02 && s < 0.98 ? Math.sin(Math.PI * s) : 0;
       const outwardSign = tx >= ax ? -1 : 1;
       const targetPitch =
-        (!reducedMotion && m.rotorSpeed > 0.1
+        (m.rotorSpeed > 0.1
           ? Math.sin(t * 1.15 + definition.phaseOffset) * 0.035
           : 0) -
-        (reducedMotion ? 0 : dispersalArc * 0.14);
+        dispersalArc * 0.14;
       const targetRoll =
-        (!reducedMotion && m.rotorSpeed > 0.1
+        (m.rotorSpeed > 0.1
           ? Math.cos(t * 0.95 + definition.phaseOffset) * 0.04
           : 0) +
-        (reducedMotion ? 0 : outwardSign * dispersalArc * 0.22);
+        outwardSign * dispersalArc * 0.22;
       const targetYaw = THREE.MathUtils.lerp(0, definition.yawBias, s);
 
       TMP_QUAT.setFromEuler(new THREE.Euler(targetPitch, targetYaw, targetRoll));
-      airframe.quaternion.slerp(TMP_QUAT, reducedMotion ? 1 : Math.min(1, delta * 4.0));
+      airframe.quaternion.slerp(TMP_QUAT, Math.min(1, delta * 4.0));
     }
 
     // 3. Emergence opacity fade-in + subtle peripheral attenuation in Overview
@@ -250,12 +264,13 @@ export function DroneUnit({
     airframe.visible = reveal > 0.01;
     materials.matteBody.opacity = reveal;
     materials.darkTrim.opacity = reveal;
+    materials.armGunmetal.opacity = reveal;
     materials.machinedAlloy.opacity = reveal;
     materials.bladeCarbon.opacity = reveal;
     materials.lensOptic.opacity = reveal;
 
     // 4. Counter-rotating rotor spin + motion blur disc
-    const spinRate = reducedMotion ? 2.5 : 32.0;
+    const spinRate = 32.0;
     for (let i = 0; i < ROTOR_MOUNTS.length; i++) {
       const rotor = rotorRefs.current[i];
       if (rotor) {
@@ -264,27 +279,27 @@ export function DroneUnit({
       }
       const discMat = discMatRefs.current[i];
       if (discMat) {
-        discMat.opacity = reveal * m.rotorSpeed * (isSelected || isHovered ? 0.16 : 0.09);
+        discMat.opacity = reveal * m.rotorSpeed * (isSelected || isHovered ? 0.11 : 0.065);
       }
     }
 
-    // 5. Electric-blue navigation lights + hover/selection highlight
+    // 5. Muted amber navigation micro-indicators + hover/selection highlight
     const strobe =
       0.86 + 0.14 * Math.sin(t * 3.8 + definition.phaseOffset * 1.7);
-    const highlightBoost = isSelected ? 2.3 : isHovered ? 1.85 : 1.0;
-    const pulseBoost = 1.0 + m.pulseWave * 2.2;
+    const highlightBoost = isSelected ? 1.65 : isHovered ? 1.35 : 1.0;
+    const pulseBoost = 1.0 + m.pulseWave * 1.4;
     const navLevel = m.navIntensity * strobe * highlightBoost * pulseBoost;
 
     for (let i = 0; i < navMatRefs.current.length; i++) {
       const navMat = navMatRefs.current[i];
       if (navMat) {
-        navMat.emissiveIntensity = navLevel * 1.8;
+        navMat.emissiveIntensity = navLevel * 0.85;
         navMat.opacity = reveal;
       }
     }
     if (statusSlitMatRef.current) {
       statusSlitMatRef.current.emissiveIntensity =
-        m.navIntensity * (isSelected ? 2.2 : isHovered ? 1.4 : 0.65) * pulseBoost;
+        m.navIntensity * (isSelected ? 1.2 : isHovered ? 0.9 : 0.55) * pulseBoost;
       statusSlitMatRef.current.opacity = reveal;
     }
 
@@ -298,7 +313,7 @@ export function DroneUnit({
       ringMatRef.current.opacity = THREE.MathUtils.lerp(
         ringMatRef.current.opacity,
         targetRingOpacity,
-        reducedMotion ? 1 : Math.min(1, delta * 9)
+        Math.min(1, delta * 9)
       );
     }
   });
@@ -375,15 +390,15 @@ export function DroneUnit({
           position={[0, 0.088, -0.02]}
         />
 
-        {/* Dorsal Electric-Blue Telemetry Status Slit */}
+        {/* Dorsal Muted Amber Status Slit */}
         <mesh position={[0, 0.085, 0.14]}>
           <boxGeometry args={[0.055, 0.008, 0.028]} />
           <meshStandardMaterial
             ref={statusSlitMatRef}
-            color="#0b1f3a"
-            emissive="#2d8cff"
+            color="#4a381b"
+            emissive="#C69A52"
             emissiveIntensity={0}
-            roughness={0.2}
+            roughness={0.28}
             transparent
             opacity={0}
           />
@@ -439,12 +454,12 @@ export function DroneUnit({
           </>
         )}
 
-        {/* 4 Carbon Arms, Machined Motor Bells, Nav LEDs & Counter-Rotating Props */}
+        {/* 4 Gunmetal Arms, Titanium Motor Bells, Muted Nav LEDs & Carbon Props */}
         {ROTOR_MOUNTS.map((mount, idx) => (
           <group key={idx}>
             <mesh
               geometry={assets.armGeometries[idx]}
-              material={materials.matteBody}
+              material={materials.armGunmetal}
               castShadow={castShadows}
             />
             <group position={mount.position}>
@@ -453,7 +468,7 @@ export function DroneUnit({
                 material={materials.machinedAlloy}
                 castShadow={castShadows}
               />
-              {/* Under-arm electric-blue navigation micro-LED */}
+              {/* Under-arm muted amber navigation micro-LED */}
               <mesh
                 geometry={assets.navLedGeo}
                 position={[0, -0.036, 0]}
@@ -462,10 +477,10 @@ export function DroneUnit({
                   ref={(el) => {
                     navMatRefs.current[idx] = el;
                   }}
-                  color="#184785"
-                  emissive="#2d8cff"
+                  color="#5c4520"
+                  emissive="#C69A52"
                   emissiveIntensity={0}
-                  roughness={0.15}
+                  roughness={0.22}
                   transparent
                   opacity={0}
                 />
@@ -487,7 +502,7 @@ export function DroneUnit({
                   material={materials.machinedAlloy}
                 />
               </group>
-              {/* Subtle translucent motion-blur rotor disc */}
+              {/* Subtle translucent graphite motion-blur rotor disc */}
               <mesh
                 geometry={assets.rotorDiscGeo}
                 position={[0, 0.048, 0]}
@@ -496,7 +511,7 @@ export function DroneUnit({
                   ref={(el) => {
                     discMatRefs.current[idx] = el;
                   }}
-                  color="#6db2ff"
+                  color="#5b6066"
                   transparent
                   opacity={0}
                   side={THREE.DoubleSide}

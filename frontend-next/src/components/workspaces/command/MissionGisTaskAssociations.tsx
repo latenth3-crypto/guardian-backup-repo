@@ -290,9 +290,6 @@ export function MissionGisTaskAssociations({
             <h6 className="text-[11px] font-semibold uppercase tracking-wide text-[var(--aurora-text-primary)]">
               Linked Drones ({task.associations.length})
             </h6>
-            <span className="aurora-mono rounded border border-white/12 bg-white/[0.03] px-1.5 py-0.5 text-[10px] text-[var(--aurora-text-muted)]">
-              Planning link · /associations
-            </span>
             {tasksStale && (
               <span className="aurora-mono rounded border border-amber-400/40 bg-amber-500/12 px-1.5 py-0.5 text-[10px] text-amber-200">
                 {tasksLoading
@@ -304,7 +301,7 @@ export function MissionGisTaskAssociations({
             )}
           </div>
           <p className="mt-1 text-[11px] text-[var(--aurora-text-muted)]">
-            Links existing virtual UAVs assigned to {missionId} with this [SIM] work item. Does not trigger deployment, modify coverage plans, create drones in simulation, or replace mission team assignments.
+            Links [SIM] drones assigned to {missionId} with this task. Does not trigger deployment, modify coverage plans, create simulation participants, or replace mission team assignments.
           </p>
         </div>
 
@@ -329,7 +326,7 @@ export function MissionGisTaskAssociations({
           <button
             type="button"
             onClick={() => void fetchCoordination()}
-            className="aurora-mono cursor-pointer border border-white/20 px-2 py-0.5 text-[10px] uppercase text-white"
+            className="cursor-pointer border border-white/20 px-2 py-0.5 text-[11px] font-medium text-white"
           >
             Retry UAV sync
           </button>
@@ -356,7 +353,7 @@ export function MissionGisTaskAssociations({
       {/* Existing Associations List */}
       {task.associations.length === 0 ? (
         <div className="border border-white/[0.06] bg-[#030305] px-3 py-2 text-[11px] text-[var(--aurora-text-muted)]">
-          No virtual UAVs are linked to this work item yet.
+          No drones are linked to this task yet.
         </div>
       ) : (
         <ul className="space-y-1.5">

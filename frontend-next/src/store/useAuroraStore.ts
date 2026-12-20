@@ -76,6 +76,19 @@ import {
   type GisProposalsState,
   type GisSliceActions,
 } from "./gisSlice";
+import {
+  createContinuousVideoSlice,
+  INITIAL_CONTINUOUS_LEDGER_STATE,
+  INITIAL_CONTINUOUS_VIDEO_STATE,
+  matchModelsToFrame,
+  matchPredictionToFrame,
+  resetContinuousVideoRuntimeForTests,
+  type ContinuousLedgerState,
+  type ContinuousVideoDomainState,
+  type ContinuousVideoMetrics,
+  type ContinuousVideoSliceActions,
+  type StartContinuousSessionInput,
+} from "./continuousVideoSlice";
 
 export {
   EMPTY_GIS_AREAS_STATE,
@@ -108,6 +121,16 @@ export {
   type GisMissionState,
   type GisProposalsState,
   type GisSliceActions,
+  INITIAL_CONTINUOUS_LEDGER_STATE,
+  INITIAL_CONTINUOUS_VIDEO_STATE,
+  matchModelsToFrame,
+  matchPredictionToFrame,
+  resetContinuousVideoRuntimeForTests,
+  type ContinuousLedgerState,
+  type ContinuousVideoDomainState,
+  type ContinuousVideoMetrics,
+  type ContinuousVideoSliceActions,
+  type StartContinuousSessionInput,
 };
 
 export type BackendConnectionState = "connecting" | "online" | "offline";
@@ -203,8 +226,9 @@ export interface StaleResourceState {
   jobIds: string[];
 }
 
-interface AuroraState extends GisSliceActions {
+interface AuroraState extends GisSliceActions, ContinuousVideoSliceActions {
   gis: GisDomainState;
+  continuousVideo: ContinuousVideoDomainState;
   connectionState: BackendConnectionState;
   health: HealthResponse | null;
   latencyMs: number | null;
@@ -212,7 +236,6 @@ interface AuroraState extends GisSliceActions {
   backendError: string | null;
   webgl: WebGLCapability;
   webglContextLost: boolean;
-  reducedMotion: boolean;
 
   swarmPhase: SwarmPhase;
   wordmarkVisible: boolean;
@@ -248,7 +271,6 @@ interface AuroraState extends GisSliceActions {
 
   setWebGL: (capability: WebGLCapability) => void;
   setWebGLContextLost: (lost: boolean) => void;
-  setReducedMotion: (reduced: boolean) => void;
   checkBackendHealth: () => Promise<void>;
 
   setSwarmPhase: (phase: SwarmPhase) => void;
@@ -589,6 +611,8 @@ export const useAuroraStore = create<AuroraState>((set, get) => ({
   ...createGisSlice<AuroraState>(set, get, (missionId, status) =>
     get().reconcileMissingResource("mission", missionId, status)
   ),
+  ...createContinuousVideoSlice<AuroraState>(set, get),
+  continuousVideo: INITIAL_CONTINUOUS_VIDEO_STATE,
   connectionState: "connecting",
   health: null,
   latencyMs: null,
@@ -596,7 +620,6 @@ export const useAuroraStore = create<AuroraState>((set, get) => ({
   backendError: null,
   webgl: INITIAL_WEBGL,
   webglContextLost: false,
-  reducedMotion: false,
 
   swarmPhase: "emerging",
   wordmarkVisible: false,
@@ -632,7 +655,6 @@ export const useAuroraStore = create<AuroraState>((set, get) => ({
 
   setWebGL: (webgl) => set({ webgl }),
   setWebGLContextLost: (webglContextLost) => set({ webglContextLost }),
-  setReducedMotion: (reducedMotion) => set({ reducedMotion }),
 
   checkBackendHealth: async () => {
     healthAbortController?.abort("superseded");

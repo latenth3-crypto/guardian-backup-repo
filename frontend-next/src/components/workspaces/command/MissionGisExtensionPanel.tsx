@@ -124,15 +124,12 @@ export function MissionGisExtensionPanel({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2">
             <h3 className="text-sm font-semibold text-[var(--aurora-text-primary)]">
-              [SIM] Work Items, Presets, Suggested Plans &amp; Revision History
+              [SIM] Tasks, Presets, Proposed Plans &amp; Revision History
             </h3>
-            <span className="aurora-mono rounded border border-white/15 bg-white/[0.04] px-1.5 py-0.5 text-[10px] text-[var(--aurora-text-muted)]">
-              GIS Extension Planning
-            </span>
           </div>
         </div>
         <p className="mt-2 text-xs text-[var(--aurora-text-muted)]">
-          Select a mission in the Mission registry above to manage backend-persisted [SIM] work items, preview demonstration presets, review and approve suggested plans, and audit revision history.
+          Select a mission above to manage [SIM] tasks, preview presets, review and approve proposed plans, and audit revision history.
         </p>
       </section>
     );
@@ -146,18 +143,18 @@ export function MissionGisExtensionPanel({
   }> = [
     {
       id: "tasks",
-      label: "Work Items",
+      label: "Tasks",
       badge: String(tasksState.items.length),
       stale: tasksState.stale,
     },
     {
       id: "presets",
-      label: "Demonstration Presets",
+      label: "Presets",
       badge: presetsLastSyncedAt ? String(presets.length) : "—",
     },
     {
       id: "proposals",
-      label: "Suggested Plans",
+      label: "Proposed Plans",
       badge: String(proposalsState.items.length),
       stale: proposalsState.stale,
     },

@@ -89,7 +89,7 @@ const NAV_GROUPS: readonly NavGroup[] = [
     items: [
       {
         id: "mission-management",
-        label: "Mission Management",
+        label: "Missions",
         shortCode: "UAV-01",
         icon: (
           <NavIcon>
@@ -120,7 +120,7 @@ const NAV_GROUPS: readonly NavGroup[] = [
     items: [
       {
         id: "fleet-coordination",
-        label: "Fleet & Coordination",
+        label: "Drones & Teams",
         shortCode: "UAV-02",
         icon: (
           <NavIcon>
@@ -331,7 +331,7 @@ export function SidebarNav({ menuTriggerRef }: SidebarNavProps) {
               aria-hidden="true"
             />
           ) : (
-            <p className="aurora-mono mb-1.5 px-2.5 text-[10px] font-medium tracking-[0.2em] uppercase text-[var(--aurora-text-muted)]">
+            <p className="mb-1.5 px-2.5 text-[11px] font-medium tracking-[0.06em] uppercase text-[var(--aurora-text-muted)]">
               {group.title}
             </p>
           )}
@@ -378,21 +378,21 @@ export function SidebarNav({ menuTriggerRef }: SidebarNavProps) {
                         : "gap-2.5 px-2.5 py-2"
                     } ${
                       isActive
-                        ? "border-[#3894ff]/65 bg-[#3894ff]/16 text-white shadow-[0_0_16px_rgba(56,148,255,0.16)]"
-                        : "border-transparent text-[var(--aurora-text-secondary)] hover:border-white/12 hover:bg-white/[0.04] hover:text-[var(--aurora-text-primary)]"
+                        ? "border-[#28618D]/80 bg-[#173B5C]/35 text-[#E7EBEF]"
+                        : "border-transparent text-[var(--aurora-text-secondary)] hover:border-[#83B9DC]/20 hover:bg-[#111923]/80 hover:text-[var(--aurora-text-primary)]"
                     }`}
                   >
                     {isActive && (
                       <span
                         aria-hidden="true"
-                        className="absolute left-0 top-1.5 bottom-1.5 w-[2.5px] rounded-r bg-[#3894ff]"
+                        className="absolute left-0 top-1.5 bottom-1.5 w-[2.5px] rounded-r bg-[#83B9DC]"
                       />
                     )}
                     <span
                       className={
                         isActive
-                          ? "text-[#8dc2ff]"
-                          : "text-[var(--aurora-text-secondary)] group-hover:text-white"
+                          ? "text-[#B3D6EE]"
+                          : "text-[var(--aurora-text-secondary)] group-hover:text-[#E7EBEF]"
                       }
                     >
                       {item.icon}
@@ -441,11 +441,11 @@ export function SidebarNav({ menuTriggerRef }: SidebarNavProps) {
         >
           {!sidebarCollapsed && (
             <div className="mb-3 flex items-center justify-between px-2">
-              <span className="aurora-mono text-[10px] tracking-[0.22em] uppercase text-[var(--aurora-text-muted)]">
-                CONSOLE NAV
+              <span className="aurora-display text-xs font-medium text-[var(--aurora-text-secondary)]">
+                Navigation
               </span>
-              <span className="aurora-mono text-[10px] text-[#8dc2ff]">
-                8 VIEWS
+              <span className="text-[11px] font-medium text-[#83B9DC]">
+                8 views
               </span>
             </div>
           )}
@@ -472,7 +472,7 @@ export function SidebarNav({ menuTriggerRef }: SidebarNavProps) {
             title={
               sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"
             }
-            className={`aurora-mono flex w-full items-center rounded-lg border border-white/10 bg-white/[0.03] text-[10px] tracking-[0.14em] uppercase text-[var(--aurora-text-secondary)] transition hover:border-white/25 hover:text-white ${
+            className={`flex w-full items-center rounded-lg border border-white/10 bg-white/[0.03] text-xs font-medium text-[var(--aurora-text-secondary)] transition hover:border-white/25 hover:text-white ${
               sidebarCollapsed
                 ? "justify-center px-1.5 py-2"
                 : "justify-between px-2.5 py-2"
@@ -513,11 +513,11 @@ export function SidebarNav({ menuTriggerRef }: SidebarNavProps) {
               role="dialog"
               aria-modal="true"
               aria-label="Navigation drawer"
-              className="aurora-glass relative flex h-full w-[264px] max-w-[82vw] flex-col border-r border-white/15 bg-[#0b1019]/95 p-4 shadow-2xl"
+              className="aurora-glass relative flex h-full w-[264px] max-w-[82vw] flex-col border-r border-[#83B9DC]/20 bg-[#0B1018]/95 p-4 shadow-2xl"
             >
               <div className="mb-4 flex items-center justify-between border-b border-white/10 pb-3">
                 <div>
-                  <p className="aurora-mono text-[10px] tracking-[0.22em] uppercase text-[#8dc2ff]">
+                  <p className="aurora-display text-xs font-semibold tracking-tight text-[#83B9DC]">
                     GUARDIAN GIS
                   </p>
                   <p className="text-xs font-medium text-[var(--aurora-text-primary)]">
@@ -529,7 +529,7 @@ export function SidebarNav({ menuTriggerRef }: SidebarNavProps) {
                   type="button"
                   aria-label="Close navigation drawer"
                   onClick={() => dismissMobileDrawer(true)}
-                  className="aurora-mono rounded-lg border border-white/14 bg-white/[0.04] px-2.5 py-1 text-[10px] tracking-[0.14em] uppercase text-[var(--aurora-text-secondary)] hover:border-white/30 hover:text-white"
+                  className="rounded-lg border border-white/14 bg-white/[0.04] px-2.5 py-1 text-xs font-medium text-[var(--aurora-text-secondary)] hover:border-white/30 hover:text-white"
                 >
                   Close
                 </button>

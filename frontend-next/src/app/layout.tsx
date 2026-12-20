@@ -1,11 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Space_Grotesk, IBM_Plex_Mono } from "next/font/google";
+import { Inter_Tight, Inter, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
-  weight: ["400", "500", "600", "700"],
+const interTight = Inter_Tight({
+  weight: ["500", "600"],
   subsets: ["latin"],
-  variable: "--font-space-grotesk",
+  variable: "--font-inter-tight",
+  display: "swap",
+});
+
+const inter = Inter({
+  weight: ["400", "500", "600"],
+  subsets: ["latin"],
+  variable: "--font-inter",
   display: "swap",
 });
 
@@ -36,7 +43,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${ibmPlexMono.variable} dark`}
+      className={`${interTight.variable} ${inter.variable} ${ibmPlexMono.variable} dark`}
     >
       <body className="bg-[var(--aurora-bg-void)] text-[var(--aurora-text-primary)] antialiased">
         {children}

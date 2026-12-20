@@ -32,7 +32,6 @@ export function SwarmRig() {
   const perfTimerRef = useRef(0);
   const swarmPhase = useAuroraStore((s) => s.swarmPhase);
   const selectedDroneId = useAuroraStore((s) => s.selectedDroneId);
-  const reducedMotion = useAuroraStore((s) => s.reducedMotion);
   const qualityTier = useAuroraStore((s) => s.qualityTier);
   const setSwarmPhase = useAuroraStore((s) => s.setSwarmPhase);
   const setWordmarkVisible = useAuroraStore((s) => s.setWordmarkVisible);
@@ -90,7 +89,7 @@ export function SwarmRig() {
         m.particleDissolve = 1;
         m.meshReveal = 1;
         m.navIntensity = 1;
-        m.rotorSpeed = reducedMotion ? 0.25 : 1;
+        m.rotorSpeed = 1;
         m.riseY = 0;
         m.camX = 0;
         m.camY = 1.45;
@@ -101,36 +100,6 @@ export function SwarmRig() {
         landingDoneRef.current = true;
         setWordmarkVisible(true);
         return;
-      }
-
-      if (reducedMotion) {
-        const tl = gsap.timeline({
-          onComplete: () => {
-            landingDoneRef.current = true;
-            if (useAuroraStore.getState().swarmPhase === "emerging") {
-              setSwarmPhase("assembled");
-            }
-          },
-        });
-        tl.to(m, {
-          assembleProgress: 1,
-          particleDissolve: 1,
-          meshReveal: 1,
-          navIntensity: 1,
-          rotorSpeed: 0.25,
-          riseY: 0,
-          camX: 0,
-          camY: 1.45,
-          camZ: baseAssembledZ,
-          lookX: 0,
-          lookY: -0.45,
-          lookZ: 0,
-          duration: 0.24,
-          ease: "power2.out",
-        }).call(() => setWordmarkVisible(true), undefined, 0.08);
-        return () => {
-          tl.kill();
-        };
       }
 
       const tl = gsap.timeline({
@@ -213,7 +182,7 @@ export function SwarmRig() {
         tl.kill();
       };
     },
-    { dependencies: [reducedMotion] }
+    { dependencies: [] }
   );
 
   // Timeline 2: INITIALIZE SWARM -> pulse -> coordinated outward departure + fade before unmount
@@ -233,23 +202,6 @@ export function SwarmRig() {
           completeInitialization();
         },
       });
-
-      if (reducedMotion) {
-        tl.to(m, {
-          scatterProgress: 0.55,
-          meshReveal: 0,
-          navIntensity: 0,
-          pulseWave: 0,
-          camY: 1.85,
-          camZ: baseActiveZ,
-          lookY: 0.05,
-          duration: 0.22,
-          ease: "power2.out",
-        });
-        return () => {
-          tl.kill();
-        };
-      }
 
       tl.to(
         m,
@@ -304,7 +256,7 @@ export function SwarmRig() {
         tl.kill();
       };
     },
-    { dependencies: [swarmPhase, reducedMotion] }
+    { dependencies: [swarmPhase] }
   );
 
   // Timeline 3: ESC -> smooth return into Overview formation + coordinated wordmark/button
@@ -324,7 +276,7 @@ export function SwarmRig() {
       m.scatterProgress = 1;
       m.meshReveal = 0;
       m.navIntensity = 0;
-      m.rotorSpeed = reducedMotion ? 0.25 : 0.7;
+      m.rotorSpeed = 0.7;
       m.riseY = 0;
       m.pulseWave = 0;
       m.camX = 0;
@@ -341,31 +293,6 @@ export function SwarmRig() {
           }
         },
       });
-
-      if (reducedMotion) {
-        tl.to(m, {
-          scatterProgress: 0,
-          meshReveal: 1,
-          navIntensity: 1,
-          rotorSpeed: 0.25,
-          camY: 1.45,
-          camZ: baseAssembledZ,
-          lookY: -0.45,
-          duration: 0.22,
-          ease: "power2.out",
-        }).call(
-          () => {
-            if (useAuroraStore.getState().swarmPhase === "returning") {
-              setWordmarkVisible(true);
-            }
-          },
-          undefined,
-          0.05
-        );
-        return () => {
-          tl.kill();
-        };
-      }
 
       tl.to(
         m,
@@ -412,7 +339,7 @@ export function SwarmRig() {
         tl.kill();
       };
     },
-    { dependencies: [swarmPhase, reducedMotion] }
+    { dependencies: [swarmPhase] }
   );
 
   // Adapt camera Z smoothly when viewport orientation changes after intro
@@ -449,7 +376,7 @@ export function SwarmRig() {
     }
 
     // Gentle cursor-reactive camera parallax (restrained cinematic framing)
-    const parallaxScale = reducedMotion ? 0 : swarmPhase === "active" ? 0.34 : 0.18;
+    const parallaxScale = swarmPhase === "active" ? 0.34 : 0.18;
     const pointerX = cursorState.active ? cursorState.ndcX : 0;
     const pointerY = cursorState.active ? cursorState.ndcY : 0;
 
@@ -483,7 +410,7 @@ export function SwarmRig() {
     const desiredCamY = targetCamY + pointerY * (parallaxScale * 0.55);
     const desiredCamZ = targetCamZ;
 
-    const dampFactor = reducedMotion ? 18 : 3.8;
+    const dampFactor = 3.8;
     camera.position.x = THREE.MathUtils.damp(
       camera.position.x,
       desiredCamX,
@@ -536,12 +463,13 @@ export function SwarmRig() {
     <>
       <PlatformStage qualityTier={qualityTier} />
 
-      {/* Restrained Aerospace Key, Blue-White Rim & Cursor-Reactive Lighting */}
-      <ambientLight intensity={0.22} color="#9ab2d4" />
+      {/* Neutral Aerospace Hemisphere, White Key, Front-Fill & Restrained Rim Lighting */}
+      <hemisphereLight args={["#dce2e8", "#181a1d", 0.9]} />
+      <ambientLight intensity={0.44} color="#d6dbe0" />
       <directionalLight
-        position={[4.5, 9.5, 5.5]}
-        intensity={1.85}
-        color="#ddeaff"
+        position={[5.0, 9.0, 6.5]}
+        intensity={2.65}
+        color="#f7f9fc"
         castShadow={castShadows}
         shadow-mapSize-width={1024}
         shadow-mapSize-height={1024}
@@ -554,29 +482,33 @@ export function SwarmRig() {
         shadow-bias={-0.0005}
       />
       <directionalLight
-        position={[-6.5, 3.8, -5.5]}
-        intensity={1.45}
-        color="#5da8ff"
+        position={[-4.5, 3.2, 7.0]}
+        intensity={1.3}
+        color="#e4e8ed"
       />
       <directionalLight
-        position={[6.0, 2.2, -3.5]}
-        intensity={0.85}
-        color="#385882"
+        position={[-6.5, 4.2, -5.5]}
+        intensity={2.15}
+        color="#83B9DC"
+      />
+      <directionalLight
+        position={[6.0, 3.0, -4.5]}
+        intensity={1.5}
+        color="#B3D6EE"
       />
       <pointLight
         ref={cursorLightRef}
         position={[0, 1.4, 4.2]}
-        intensity={0.75}
+        intensity={0.65}
         distance={14}
         decay={2}
-        color="#3b94ff"
+        color="#83B9DC"
       />
 
       {/* Particle Emergence & Multi-Depth Blue-White Ambient Field */}
       <SwarmParticles
         motionRef={motionRef}
         responsiveScale={responsiveScale}
-        reducedMotion={reducedMotion}
         qualityTier={qualityTier}
         isPortrait={isPortrait}
       />

@@ -30,16 +30,16 @@ export function WorkspaceShell({
 
   const titleLabel =
     droneId === "COMMAND"
-      ? "Mission Management"
+      ? "Missions"
       : droneId === "FLEET"
         ? activeFleetTab === "simulation"
           ? "Simulation"
-          : "Fleet & Coordination"
+          : "Drones & Teams"
         : drone.label;
 
   const designationLabel =
     droneId === "FLEET" && activeFleetTab === "simulation"
-      ? "Playback, incidents & safety [SIM]"
+      ? "Replay, incidents & safety [SIM]"
       : drone.designation;
 
   const syncedLabel = workspaceLastSyncedAt
@@ -54,7 +54,7 @@ export function WorkspaceShell({
   return (
     <section
       aria-label={`${titleLabel} — ${designationLabel}`}
-      className="pointer-events-auto flex h-full w-full flex-col overflow-hidden border border-white/[0.09] bg-[#07080c]"
+      className="pointer-events-auto flex h-full w-full flex-col overflow-hidden border border-[var(--aurora-border-hairline)] bg-[var(--aurora-bg-space)]/95"
     >
       {/* Workspace Header */}
       <div className="flex shrink-0 items-center justify-between gap-3 border-b border-white/[0.08] px-5 py-3.5 sm:px-7 sm:py-4">
@@ -144,7 +144,7 @@ export function WorkspaceShell({
       </div>
 
       {/* Workspace Footer Meta */}
-      <div className="flex shrink-0 items-center justify-between border-t border-[var(--aurora-border-hairline)] bg-[#05070b] px-4 py-2 text-xs text-[var(--aurora-text-muted)] sm:px-6">
+      <div className="flex shrink-0 items-center justify-between border-t border-[var(--aurora-border-hairline)] bg-[var(--aurora-bg-void)] px-4 py-2 text-xs text-[var(--aurora-text-muted)] sm:px-6">
         <span className="flex items-center gap-2">
           <span
             className={`inline-block h-1.5 w-1.5 rounded-full ${

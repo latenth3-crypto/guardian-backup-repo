@@ -218,9 +218,6 @@ export function CoordinationPanel() {
           <span className="font-semibold text-[var(--aurora-text-primary)]">
             [SIM] Team &amp; Assignments
           </span>
-          <span className="ml-2 text-[11px] text-[var(--aurora-text-muted)]">
-            Sequential per-UAV association (POST /api/coordination/assignments)
-          </span>
         </div>
         <div className="flex items-center gap-2">
           <button

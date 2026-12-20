@@ -3,7 +3,6 @@
 interface AuroraWordmarkProps {
   visible: boolean;
   exiting: boolean;
-  reducedMotion: boolean;
 }
 
 /**
@@ -15,7 +14,6 @@ interface AuroraWordmarkProps {
 export function AuroraWordmark({
   visible,
   exiting,
-  reducedMotion,
 }: AuroraWordmarkProps) {
   const gPath =
     "M 20 0 H 88 L 100 12 V 28 H 84 V 16 H 24 L 16 24 V 96 L 24 104 H 84 V 68 H 52 V 54 H 100 V 108 L 88 120 H 20 L 0 100 V 20 Z";
@@ -35,11 +33,9 @@ export function AuroraWordmark({
     <div
       aria-hidden={!visible || exiting}
       className={`pointer-events-none absolute inset-0 z-[1] flex items-center justify-center px-5 pb-12 sm:px-10 md:pb-16 ${
-        reducedMotion
-          ? "transition-opacity duration-150 ease-out"
-          : exiting
-            ? "transition-all duration-[520ms] ease-[cubic-bezier(0.4,0,0.2,1)]"
-            : "transition-all duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
+        exiting
+          ? "transition-all duration-[520ms] ease-[cubic-bezier(0.4,0,0.2,1)]"
+          : "transition-all duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
       } ${
         visible && !exiting
           ? "translate-y-0 scale-100 opacity-100"
@@ -49,12 +45,12 @@ export function AuroraWordmark({
       }`}
     >
       <div className="relative flex w-full max-w-[1260px] flex-col items-center">
-        {/* Restrained near-black optical depth transition behind monumental lettering */}
+        {/* Restrained deep-space optical depth transition behind monumental lettering */}
         <div
-          className="pointer-events-none absolute inset-x-[-8%] inset-y-[-50%] opacity-80"
+          className="pointer-events-none absolute inset-x-[-8%] inset-y-[-50%] opacity-85"
           style={{
             background:
-              "radial-gradient(ellipse 64% 52% at 50% 48%, rgba(16, 30, 54, 0.14) 0%, rgba(7, 11, 20, 0.05) 44%, rgba(3, 4, 8, 0) 74%)",
+              "radial-gradient(ellipse 64% 52% at 50% 48%, rgba(23, 59, 92, 0.22) 0%, rgba(11, 16, 24, 0.08) 46%, rgba(8, 10, 13, 0) 76%)",
           }}
         />
 
@@ -74,9 +70,9 @@ export function AuroraWordmark({
               x2="0%"
               y2="100%"
             >
-              <stop offset="0%" stopColor="#f2f5fa" stopOpacity="0.9" />
-              <stop offset="56%" stopColor="#bcc8da" stopOpacity="0.68" />
-              <stop offset="100%" stopColor="#72839d" stopOpacity="0.4" />
+              <stop offset="0%" stopColor="#E7EBEF" stopOpacity="0.92" />
+              <stop offset="56%" stopColor="#B3D6EE" stopOpacity="0.62" />
+              <stop offset="100%" stopColor="#858C94" stopOpacity="0.38" />
             </linearGradient>
 
             <linearGradient
@@ -86,9 +82,9 @@ export function AuroraWordmark({
               x2="0%"
               y2="100%"
             >
-              <stop offset="0%" stopColor="#d8e6fa" stopOpacity="0.52" />
-              <stop offset="65%" stopColor="#3894ff" stopOpacity="0.16" />
-              <stop offset="100%" stopColor="#284872" stopOpacity="0.08" />
+              <stop offset="0%" stopColor="#E7EBEF" stopOpacity="0.52" />
+              <stop offset="65%" stopColor="#83B9DC" stopOpacity="0.2" />
+              <stop offset="100%" stopColor="#173B5C" stopOpacity="0.12" />
             </linearGradient>
           </defs>
 
@@ -124,13 +120,13 @@ export function AuroraWordmark({
             y1="194"
             x2="764"
             y2="194"
-            stroke="#3894ff"
-            strokeOpacity="0.36"
+            stroke="#83B9DC"
+            strokeOpacity="0.4"
             strokeWidth="1"
           />
         </svg>
 
-        <p className="aurora-mono mt-2 text-center text-[9px] tracking-[0.18em] text-[var(--aurora-text-muted)] uppercase sm:text-[11px] sm:tracking-[0.28em]">
+        <p className="aurora-display mt-2 text-center text-[11px] font-medium tracking-[0.14em] text-[var(--aurora-text-muted)] uppercase sm:text-xs sm:tracking-[0.2em]">
           GUARDIAN GIS · PLAN. COORDINATE. UNDERSTAND.
         </p>
       </div>

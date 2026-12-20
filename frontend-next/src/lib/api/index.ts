@@ -32,4 +32,10 @@ export {
   analysisHistoryClient,
   type HistoryListFilters,
 } from "./analysisHistoryClient";
+export {
+  CONTINUOUS_VIDEO_HEADER_NAME,
+  CONTINUOUS_VIDEO_HEADER_VALUE,
+  continuousVideoClient,
+  type ContinuousVideoStartRequest,
+} from "./continuousVideoClient";
 export { auroraClient, type WorkspaceSnapshot } from "./auroraClient";

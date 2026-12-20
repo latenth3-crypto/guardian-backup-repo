@@ -158,7 +158,7 @@ export function MissionGisPresetsTab({
             onClick={() => onOpenProposalsTab(createdProposal.id)}
             className="aurora-glass-active cursor-pointer border px-2.5 py-1 text-[11px] font-medium text-[var(--aurora-text-primary)]"
           >
-            Open in Suggested Plans
+            Open in Proposed Plans
           </button>
         </div>
       )}

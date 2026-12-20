@@ -535,7 +535,7 @@ export function MissionGisProposalsTab({
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
                     <h5 className="text-xs font-semibold text-[var(--aurora-text-primary)]">
-                      Suggested Plan: {selectedProposal.preset_id} v
+                      Proposed Plan: {selectedProposal.preset_id} v
                       {selectedProposal.preset_version}
                     </h5>
                     <span

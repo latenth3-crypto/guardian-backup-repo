@@ -172,9 +172,9 @@ describe("Phase 5 — Persistent Sidebar, Mobile Drawer & Operational Command Ba
     const expectedLabels = [
       "Overview",
       "Command",
-      "Mission Management",
+      "Missions",
       "Atlas",
-      "Fleet & Coordination",
+      "Drones & Teams",
       "Simulation",
       "Vision",
       "Intel",
@@ -201,7 +201,7 @@ describe("Phase 5 — Persistent Sidebar, Mobile Drawer & Operational Command Ba
     expect(within(commandBar).getByText("2 active")).toBeTruthy();
   });
 
-  it("navigates distinctly between Command operational view, Mission Management, Fleet & Coordination, and Simulation", () => {
+  it("navigates distinctly between Command operational view, Missions, Drones & Teams, and Simulation", () => {
     render(<AuroraShell />);
 
     const nav = screen.getByRole("navigation", { name: "Primary navigation" });
@@ -219,13 +219,13 @@ describe("Phase 5 — Persistent Sidebar, Mobile Drawer & Operational Command Ba
     ).toBeTruthy();
 
     fireEvent.click(
-      within(nav).getByRole("button", { name: "Mission Management" })
+      within(nav).getByRole("button", { name: "Missions" })
     );
     expect(useAuroraStore.getState().selectedDroneId).toBe("COMMAND");
     expect(useAuroraStore.getState().commandStatusOpen).toBe(false);
     expect(
       screen.getByRole("region", {
-        name: /Mission Management — Mission management/i,
+        name: /Missions — Mission management/i,
       })
     ).toBeTruthy();
     expect(
@@ -233,7 +233,7 @@ describe("Phase 5 — Persistent Sidebar, Mobile Drawer & Operational Command Ba
     ).toBeTruthy();
 
     fireEvent.click(
-      within(nav).getByRole("button", { name: "Fleet & Coordination" })
+      within(nav).getByRole("button", { name: "Drones & Teams" })
     );
     expect(useAuroraStore.getState().selectedDroneId).toBe("FLEET");
     expect(useAuroraStore.getState().activeFleetTab).toBe("fleet");
@@ -243,7 +243,7 @@ describe("Phase 5 — Persistent Sidebar, Mobile Drawer & Operational Command Ba
     expect(useAuroraStore.getState().activeFleetTab).toBe("simulation");
     expect(
       screen.getByRole("region", {
-        name: /Simulation — Playback, incidents & safety \[SIM\]/i,
+        name: /Simulation — Replay, incidents & safety \[SIM\]/i,
       })
     ).toBeTruthy();
   });
@@ -350,7 +350,7 @@ describe("Phase 5 — Persistent Sidebar, Mobile Drawer & Operational Command Ba
     const banner = screen.getByRole("banner");
     const footer = screen.getByRole("contentinfo");
     const workspace = screen.getByRole("region", {
-      name: /Mission Management — Mission management/i,
+      name: /Missions — Mission management/i,
     });
 
     expect(banner.contains(workspace)).toBe(false);
@@ -364,9 +364,10 @@ describe("Phase 5 — Persistent Sidebar, Mobile Drawer & Operational Command Ba
 
     const statusBadge = within(banner).getByRole("status");
     expect(statusBadge.textContent).toContain("Simulated");
-    const simulatedSpan = within(banner).getByText("Simulated");
-    expect(simulatedSpan.className).toContain("hidden");
-    expect(simulatedSpan.className).toContain("sm:inline");
+    expect(statusBadge.textContent).not.toContain("API online");
+    const latencySpan = within(banner).getByText("14ms");
+    expect(latencySpan.className).toContain("hidden");
+    expect(latencySpan.className).toContain("sm:inline");
     expect(
       within(banner).getByRole("button", { name: "Refresh backend connection" })
     ).toBeTruthy();
@@ -475,14 +476,14 @@ describe("Phase 5 — Persistent Sidebar, Mobile Drawer & Operational Command Ba
 
     const { container } = render(<AuroraShell />);
 
-    // 1. Intro Overview shows swarm stage + Initialize swarm button
+    // 1. Intro Overview shows swarm stage + Start demo button
     await waitFor(() => {
       expect(container.querySelector(".z-\\[2\\]")).not.toBeNull();
     });
-    const initBtn = screen.getByRole("button", { name: /^Initialize swarm$/i });
+    const initBtn = screen.getByRole("button", { name: /^Initialize Swarm$/i });
     expect((initBtn as HTMLButtonElement).disabled).toBe(false);
 
-    // 2. Click Initialize swarm -> unmounts swarm stage completely
+    // 2. Click Start demo -> unmounts swarm stage completely
     fireEvent.click(initBtn);
     await waitFor(() => {
       expect(useAuroraStore.getState().swarmPhase).toBe("active");
@@ -494,9 +495,9 @@ describe("Phase 5 — Persistent Sidebar, Mobile Drawer & Operational Command Ba
     const nav = screen.getByRole("navigation", { name: "Primary navigation" });
     for (const label of [
       "Command",
-      "Mission Management",
+      "Missions",
       "Atlas",
-      "Fleet & Coordination",
+      "Drones & Teams",
       "Simulation",
       "Vision",
     ]) {
@@ -508,7 +509,7 @@ describe("Phase 5 — Persistent Sidebar, Mobile Drawer & Operational Command Ba
     expect(workspaceContainer?.className).not.toContain("xl:left-[124px]");
     expect(workspaceContainer?.className).not.toContain("xl:left-[220px]");
 
-    // 4. Press ESC -> restores Overview intro with swarm stage and Initialize swarm enabled
+    // 4. Press ESC -> restores Overview intro with swarm stage and Start demo enabled
     fireEvent.keyDown(window, { key: "Escape" });
     await waitFor(() => {
       expect(useAuroraStore.getState().swarmPhase).toBe("assembled");
@@ -517,8 +518,8 @@ describe("Phase 5 — Persistent Sidebar, Mobile Drawer & Operational Command Ba
     expect(useAuroraStore.getState().commandStatusOpen).toBe(false);
     expect(container.querySelector(".z-\\[2\\]")).not.toBeNull();
 
-    // 5. Initialize again -> swarm stage unmounts again
-    const reInitBtn = screen.getByRole("button", { name: /^Initialize swarm$/i });
+    // 5. Start demo again -> swarm stage unmounts again
+    const reInitBtn = screen.getByRole("button", { name: /^Initialize Swarm$/i });
     fireEvent.click(reInitBtn);
     await waitFor(() => {
       expect(useAuroraStore.getState().swarmPhase).toBe("active");
@@ -530,7 +531,6 @@ describe("Phase 5 — Persistent Sidebar, Mobile Drawer & Operational Command Ba
     resetStore({
       swarmPhase: "emerging",
       wordmarkVisible: false,
-      reducedMotion: true,
       webgl: {
         checked: true,
         supported: true,

@@ -1,31 +1,37 @@
 @import "tailwindcss";
 
 :root {
-  --aurora-bg-void: #050507;
-  --aurora-bg-elevated: #0a0b0e;
-  --aurora-bg-surface: #121419;
-  --aurora-border-hairline: rgba(255, 255, 255, 0.085);
-  --aurora-border-active: rgba(255, 255, 255, 0.24);
+  --aurora-bg-void: #080a0d;
+  --aurora-bg-space: #0b1018;
+  --aurora-bg-elevated: #111923;
+  --aurora-bg-surface: #161f2b;
+  --aurora-border-hairline: rgba(131, 185, 220, 0.12);
+  --aurora-border-active: rgba(131, 185, 220, 0.34);
 
-  --aurora-text-primary: #f2f3f5;
+  --aurora-text-primary: #e7ebef;
   --aurora-text-secondary: #a1a7b3;
-  --aurora-text-muted: #6f7682;
+  --aurora-text-muted: #727b88;
 
-  --aurora-accent-blue: #3894ff;
-  --aurora-accent-blue-soft: rgba(255, 255, 255, 0.06);
-  --aurora-status-online: #3894ff;
+  --aurora-accent-blue: #28618d;
+  --aurora-accent-blue-deep: #173b5c;
+  --aurora-accent-ice: #83b9dc;
+  --aurora-accent-highlight: #b3d6ee;
+  --aurora-accent-blue-soft: rgba(40, 97, 141, 0.18);
+  --aurora-status-online: #83b9dc;
   --aurora-status-offline: #ff5768;
   --aurora-status-pending: #a1a7b3;
 
-  --aurora-font-sans: var(--font-space-grotesk), -apple-system, BlinkMacSystemFont,
+  --aurora-font-display: var(--font-inter-tight), var(--font-inter),
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --aurora-font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont,
     "Segoe UI", Roboto, sans-serif;
   --aurora-font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular,
     Menlo, Monaco, Consolas, monospace;
 
-  --aurora-glass-bg: rgba(13, 14, 19, 0.72);
-  --aurora-glass-bg-active: rgba(24, 26, 34, 0.78);
-  --aurora-glass-border: rgba(255, 255, 255, 0.13);
-  --aurora-glass-border-active: rgba(255, 255, 255, 0.28);
+  --aurora-glass-bg: rgba(11, 16, 24, 0.8);
+  --aurora-glass-bg-active: rgba(22, 31, 43, 0.86);
+  --aurora-glass-border: rgba(131, 185, 220, 0.14);
+  --aurora-glass-border-active: rgba(131, 185, 220, 0.34);
 }
 
 *,
@@ -43,6 +49,8 @@ body {
   background-color: var(--aurora-bg-void);
   color: var(--aurora-text-primary);
   font-family: var(--aurora-font-sans);
+  font-size: 14px;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -55,7 +63,7 @@ body {
 }
 
 :focus-visible {
-  outline: 1.5px solid var(--aurora-accent-blue);
+  outline: 1.5px solid var(--aurora-accent-ice);
   outline-offset: 2px;
 }
 
@@ -76,31 +84,57 @@ body {
 
 .aurora-glass {
   background-color: var(--aurora-glass-bg);
-  backdrop-filter: blur(14px) saturate(110%);
-  -webkit-backdrop-filter: blur(14px) saturate(110%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border-color: var(--aurora-glass-border);
   box-shadow:
-    0 10px 26px -8px rgba(0, 0, 0, 0.55),
-    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    0 10px 24px -8px rgba(0, 0, 0, 0.52),
+    inset 0 1px 0 rgba(179, 214, 238, 0.05);
 }
 
 .aurora-glass-active {
   background-color: var(--aurora-glass-bg-active);
-  backdrop-filter: blur(14px) saturate(115%);
-  -webkit-backdrop-filter: blur(14px) saturate(115%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border-color: var(--aurora-glass-border-active);
   box-shadow:
-    0 12px 30px -6px rgba(0, 0, 0, 0.62),
-    inset 0 1px 0 rgba(255, 255, 255, 0.085);
+    0 12px 28px -6px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(179, 214, 238, 0.09);
 }
 
-.aurora-reduced-motion *,
-.aurora-reduced-motion *::before,
-.aurora-reduced-motion *::after {
-  animation-duration: 0.01ms !important;
-  animation-delay: 0ms !important;
-  animation-iteration-count: 1 !important;
-  transition-duration: 0.01ms !important;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--aurora-font-display);
+    letter-spacing: -0.015em;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-family: var(--aurora-font-sans);
+  }
+}
+
+.aurora-display {
+  font-family: var(--aurora-font-display);
+  letter-spacing: -0.015em;
 }
 
 .aurora-mono {

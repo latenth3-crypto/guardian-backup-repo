@@ -94,19 +94,19 @@ function StructuredErrorAlert({
           <button
             type="button"
             onClick={onReload}
-            className="aurora-mono cursor-pointer border border-white/20 bg-white/[0.06] px-2 py-0.5 text-[10px] uppercase text-white hover:border-white/40"
+            className="cursor-pointer border border-white/20 bg-white/[0.06] px-2 py-0.5 text-[11px] font-medium text-white hover:border-white/40"
           >
             Reload latest
           </button>
         )}
       </div>
       {typeof detail?.current_revision === "number" && (
-        <p className="aurora-mono text-[11px] text-[#ffd4d8]">
+        <p className="text-[11px] text-[#ffd4d8]">
           Current resource revision: {detail.current_revision}
         </p>
       )}
       {typeof detail?.current_boundary_revision === "number" && (
-        <p className="aurora-mono text-[11px] text-[#ffd4d8]">
+        <p className="text-[11px] text-[#ffd4d8]">
           Current mission boundary revision: {detail.current_boundary_revision}
         </p>
       )}
@@ -400,9 +400,6 @@ export function EnvironmentalReviewPanel({
           <h3 className="text-sm font-semibold text-[var(--aurora-text-primary)]">
             Review zones (WGS-84 GIS)
           </h3>
-          <span className="aurora-mono text-[10px] text-[var(--aurora-text-muted)]">
-            /environmental-review-areas
-          </span>
         </div>
         <p className="mt-2 text-xs text-[var(--aurora-text-muted)]">
           Select a mission above to load its backend boundary revision and geographic review zones.

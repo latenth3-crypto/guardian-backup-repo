@@ -25,8 +25,8 @@ interface MissionGisHistoryTabProps {
 }
 
 const RESOURCE_TYPES: Array<{ id: GisResourceType; label: string }> = [
-  { id: "task", label: "Work Item" },
-  { id: "proposal", label: "Suggested Plan" },
+  { id: "task", label: "Task" },
+  { id: "proposal", label: "Proposed Plan" },
   { id: "area", label: "Environmental Area" },
 ];
 

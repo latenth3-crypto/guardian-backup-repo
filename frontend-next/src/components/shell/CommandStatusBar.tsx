@@ -25,12 +25,12 @@ function getActiveViewLabel(
     return commandStatusOpen ? "Command" : "Overview";
   }
   if (selectedDroneId === "COMMAND") {
-    return "Mission Management";
+    return "Missions";
   }
   if (selectedDroneId === "FLEET") {
     return activeFleetTab === "simulation"
       ? "Simulation"
-      : "Fleet & Coordination";
+      : "Drones & Teams";
   }
   return DRONE_BY_ID[selectedDroneId].label;
 }
@@ -163,7 +163,7 @@ export function CommandStatusBar() {
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 text-[11px]">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <span
-            className="aurora-mono inline-flex items-center gap-1.5 tracking-[0.14em] uppercase text-[var(--aurora-text-primary)]"
+            className="inline-flex items-center gap-1.5 font-medium text-[var(--aurora-text-primary)]"
             title={backendError ?? undefined}
           >
             <span
@@ -178,14 +178,14 @@ export function CommandStatusBar() {
             {connectionSummary}
           </span>
 
-          <span className="aurora-mono rounded border border-[#3894ff]/35 bg-[#3894ff]/10 px-1.5 py-0.5 text-[9px] tracking-[0.16em] uppercase text-[#8dc2ff]">
+          <span className="rounded border border-[#28618D]/55 bg-[#173B5C]/30 px-1.5 py-0.5 text-[10px] font-medium text-[#B3D6EE]">
             {simLabel}
           </span>
 
           <span className="hidden text-white/20 sm:inline">|</span>
 
           <div className="flex items-center gap-1.5">
-            <span className="aurora-mono text-[9px] tracking-[0.16em] uppercase text-[var(--aurora-text-muted)]">
+            <span className="text-[11px] font-medium text-[var(--aurora-text-muted)]">
               View
             </span>
             <span className="font-medium text-[var(--aurora-text-primary)]">
@@ -196,7 +196,7 @@ export function CommandStatusBar() {
           <span className="hidden text-white/20 md:inline">|</span>
 
           <div className="flex items-center gap-1.5">
-            <span className="aurora-mono text-[9px] tracking-[0.16em] uppercase text-[var(--aurora-text-muted)]">
+            <span className="text-[11px] font-medium text-[var(--aurora-text-muted)]">
               Fleet [SIM]
             </span>
             <span className="aurora-mono text-[var(--aurora-text-secondary)]">
@@ -207,7 +207,7 @@ export function CommandStatusBar() {
           </div>
 
           <div className="flex items-center gap-1.5">
-            <span className="aurora-mono text-[9px] tracking-[0.16em] uppercase text-[var(--aurora-text-muted)]">
+            <span className="text-[11px] font-medium text-[var(--aurora-text-muted)]">
               Missions
             </span>
             <span className="aurora-mono text-[var(--aurora-text-secondary)]">
@@ -218,7 +218,7 @@ export function CommandStatusBar() {
           </div>
 
           <div className="hidden items-center gap-1.5 sm:flex">
-            <span className="aurora-mono text-[9px] tracking-[0.16em] uppercase text-[var(--aurora-text-muted)]">
+            <span className="text-[11px] font-medium text-[var(--aurora-text-muted)]">
               Sim [SIM]
             </span>
             <span className="aurora-mono text-[var(--aurora-text-secondary)]">
@@ -234,7 +234,7 @@ export function CommandStatusBar() {
             className="flex items-center gap-1.5"
             title={overviewError ?? undefined}
           >
-            <span className="aurora-mono text-[9px] tracking-[0.16em] uppercase text-[var(--aurora-text-muted)]">
+            <span className="text-[11px] font-medium text-[var(--aurora-text-muted)]">
               Alerts
             </span>
             <span
@@ -254,7 +254,7 @@ export function CommandStatusBar() {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="aurora-mono hidden text-[10px] tracking-[0.1em] text-[var(--aurora-text-muted)] lg:inline">
+          <span className="aurora-mono hidden text-[11px] text-[var(--aurora-text-muted)] lg:inline">
             Sync {formatSyncTime(overviewLastSyncedAt)}
           </span>
 
@@ -262,7 +262,7 @@ export function CommandStatusBar() {
             type="button"
             onClick={handleSync}
             disabled={overviewLoading}
-            className="aurora-mono rounded border border-white/12 bg-white/[0.04] px-2 py-0.5 text-[10px] tracking-[0.12em] uppercase text-[var(--aurora-text-secondary)] transition hover:border-white/25 hover:text-white disabled:opacity-50"
+            className="rounded border border-white/12 bg-white/[0.04] px-2.5 py-0.5 text-[11px] font-medium text-[var(--aurora-text-secondary)] transition hover:border-white/25 hover:text-white disabled:opacity-50"
           >
             {overviewLoading ? "Syncing…" : "Sync"}
           </button>
@@ -277,10 +277,10 @@ export function CommandStatusBar() {
               }
             }}
             aria-pressed={commandStatusOpen && selectedDroneId === null}
-            className={`aurora-mono rounded border px-2 py-0.5 text-[10px] tracking-[0.12em] uppercase transition ${
+            className={`rounded border px-2.5 py-0.5 text-[11px] font-medium transition ${
               commandStatusOpen && selectedDroneId === null
-                ? "border-[#3894ff]/65 bg-[#3894ff]/18 text-[#c7e0ff]"
-                : "border-white/12 bg-white/[0.04] text-[var(--aurora-text-secondary)] hover:border-white/25 hover:text-white"
+                ? "border-[#28618D]/85 bg-[#173B5C]/45 text-[#B3D6EE]"
+                : "border-white/12 bg-white/[0.04] text-[var(--aurora-text-secondary)] hover:border-[#83B9DC]/35 hover:text-[#E7EBEF]"
             }`}
           >
             Command
@@ -357,14 +357,14 @@ export function CommandStatusPanel() {
     >
       <div className="flex flex-wrap items-start justify-between gap-3 border-b border-white/10 pb-4">
         <div>
-          <p className="aurora-mono text-[10px] tracking-[0.22em] uppercase text-[#8dc2ff]">
-            OPERATIONS · COMMAND POSTURE
+          <p className="text-[11px] font-medium tracking-[0.06em] uppercase text-[#83B9DC]">
+            Operations · Command Posture
           </p>
           <h2 className="mt-1 text-lg font-semibold tracking-tight text-[var(--aurora-text-primary)] sm:text-xl">
             Command Operational Status
           </h2>
           <p className="mt-1 text-xs text-[var(--aurora-text-secondary)]">
-            Live backend readiness, `[SIM]` fleet balance, playback posture, and safety alert telemetry.
+            Live readiness, [SIM] drone balance, replay status, and safety alerts.
           </p>
         </div>
 
@@ -376,14 +376,14 @@ export function CommandStatusPanel() {
               void refreshDomainWorkspace({ force: true });
             }}
             disabled={overviewLoading}
-            className="aurora-mono rounded-lg border border-white/14 bg-white/[0.04] px-3 py-1.5 text-[11px] tracking-[0.12em] uppercase text-[var(--aurora-text-primary)] transition hover:border-white/30 disabled:opacity-50"
+            className="rounded-lg border border-white/14 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-[var(--aurora-text-primary)] transition hover:border-white/30 disabled:opacity-50"
           >
             {overviewLoading ? "Syncing…" : "Refresh status"}
           </button>
           <button
             type="button"
             onClick={returnToSwarm}
-            className="aurora-mono rounded-lg border border-white/14 bg-white/[0.04] px-3 py-1.5 text-[11px] tracking-[0.12em] uppercase text-[var(--aurora-text-secondary)] transition hover:border-white/30 hover:text-white"
+            className="rounded-lg border border-white/14 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-[var(--aurora-text-secondary)] transition hover:border-white/30 hover:text-white"
           >
             Overview
           </button>
@@ -405,7 +405,7 @@ export function CommandStatusPanel() {
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <div className="rounded-xl border border-white/10 bg-white/[0.02] p-3.5">
-          <p className="aurora-mono text-[10px] tracking-[0.16em] uppercase text-[var(--aurora-text-muted)]">
+          <p className="text-[11px] font-medium text-[var(--aurora-text-muted)]">
             Backend Link
           </p>
           <p className="mt-1.5 text-sm font-medium text-[var(--aurora-text-primary)]">
@@ -486,7 +486,7 @@ export function CommandStatusPanel() {
       <div className="grid gap-3 md:grid-cols-2">
         <div className="rounded-xl border border-white/10 bg-white/[0.02] p-3.5">
           <div className="flex items-center justify-between gap-2">
-            <h3 className="aurora-mono text-[11px] tracking-[0.16em] uppercase text-[var(--aurora-text-secondary)]">
+            <h3 className="text-xs font-medium text-[var(--aurora-text-secondary)]">
               Mission Breakdown
             </h3>
             <span className="aurora-mono text-[11px] text-[var(--aurora-text-muted)]">
@@ -499,7 +499,7 @@ export function CommandStatusPanel() {
                 key={status}
                 className="flex items-center justify-between rounded-lg border border-white/8 bg-white/[0.02] px-2.5 py-1.5"
               >
-                <span className="aurora-mono text-[10px] uppercase text-[var(--aurora-text-secondary)]">
+                <span className="text-[11px] capitalize text-[var(--aurora-text-secondary)]">
                   {status}
                 </span>
                 <span className="aurora-mono text-xs font-medium text-[var(--aurora-text-primary)]">
@@ -512,8 +512,8 @@ export function CommandStatusPanel() {
 
         <div className="rounded-xl border border-white/10 bg-white/[0.02] p-3.5">
           <div className="flex items-center justify-between gap-2">
-            <h3 className="aurora-mono text-[11px] tracking-[0.16em] uppercase text-[var(--aurora-text-secondary)]">
-              Simulation Playback [SIM]
+            <h3 className="text-xs font-medium text-[var(--aurora-text-secondary)]">
+              Replay [SIM]
             </h3>
             <span className="aurora-mono text-[11px] text-[var(--aurora-text-muted)]">
               {overview
@@ -527,7 +527,7 @@ export function CommandStatusPanel() {
                 key={status}
                 className="flex items-center justify-between rounded-lg border border-white/8 bg-white/[0.02] px-2.5 py-1.5"
               >
-                <span className="aurora-mono text-[10px] uppercase text-[var(--aurora-text-secondary)]">
+                <span className="text-[11px] capitalize text-[var(--aurora-text-secondary)]">
                   {status}
                 </span>
                 <span className="aurora-mono text-xs font-medium text-[var(--aurora-text-primary)]">
@@ -542,7 +542,7 @@ export function CommandStatusPanel() {
       <div className="grid gap-3 md:grid-cols-[1.3fr_1fr]">
         <div className="rounded-xl border border-white/10 bg-white/[0.02] p-3.5">
           <div className="flex items-center justify-between">
-            <h3 className="aurora-mono text-[11px] tracking-[0.16em] uppercase text-[var(--aurora-text-secondary)]">
+            <h3 className="text-xs font-medium text-[var(--aurora-text-secondary)]">
               {overview && overview.recent_activity.length > 0
                 ? "Recent Activity"
                 : systemEvents.length > 0
@@ -604,7 +604,7 @@ export function CommandStatusPanel() {
         </div>
 
         <div className="rounded-xl border border-white/10 bg-white/[0.02] p-3.5">
-          <h3 className="aurora-mono text-[11px] tracking-[0.16em] uppercase text-[var(--aurora-text-secondary)]">
+          <h3 className="text-xs font-medium text-[var(--aurora-text-secondary)]">
             Jump to Workspace
           </h3>
           <div className="mt-2.5 flex flex-col gap-2">
@@ -613,8 +613,8 @@ export function CommandStatusPanel() {
               onClick={() => navigateToWorkspace("COMMAND")}
               className="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 text-left text-xs text-[var(--aurora-text-primary)] transition hover:border-[#3894ff]/50 hover:bg-[#3894ff]/10"
             >
-              Mission Management
-              <span className="aurora-mono block text-[10px] text-[var(--aurora-text-muted)]">
+              Missions
+              <span className="mt-0.5 block text-[11px] text-[var(--aurora-text-muted)]">
                 Create, filter &amp; inspect missions
               </span>
             </button>
@@ -625,8 +625,8 @@ export function CommandStatusPanel() {
               }
               className="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 text-left text-xs text-[var(--aurora-text-primary)] transition hover:border-[#3894ff]/50 hover:bg-[#3894ff]/10"
             >
-              Fleet &amp; Coordination
-              <span className="aurora-mono block text-[10px] text-[var(--aurora-text-muted)]">
+              Drones &amp; Teams
+              <span className="mt-0.5 block text-[11px] text-[var(--aurora-text-muted)]">
                 Virtual UAV registry &amp; mission assignment
               </span>
             </button>
@@ -638,7 +638,7 @@ export function CommandStatusPanel() {
               className="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 text-left text-xs text-[var(--aurora-text-primary)] transition hover:border-[#3894ff]/50 hover:bg-[#3894ff]/10"
             >
               Simulation
-              <span className="aurora-mono block text-[10px] text-[var(--aurora-text-muted)]">
+              <span className="mt-0.5 block text-[11px] text-[var(--aurora-text-muted)]">
                 Playback controls &amp; safety demonstrations
               </span>
             </button>
@@ -648,7 +648,7 @@ export function CommandStatusPanel() {
               className="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 text-left text-xs text-[var(--aurora-text-primary)] transition hover:border-[#3894ff]/50 hover:bg-[#3894ff]/10"
             >
               Atlas
-              <span className="aurora-mono block text-[10px] text-[var(--aurora-text-muted)]">
+              <span className="mt-0.5 block text-[11px] text-[var(--aurora-text-muted)]">
                 Geospatial coverage &amp; scenario preview
               </span>
             </button>

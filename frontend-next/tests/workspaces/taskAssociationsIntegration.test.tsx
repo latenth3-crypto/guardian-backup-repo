@@ -463,7 +463,7 @@ describe("Phase 7E — Manual UAV-to-Fictional-Task Associations & Synchronizati
     });
 
     expect(
-      within(assocRegion).getByText(/No virtual UAVs are linked to this work item yet/i)
+      within(assocRegion).getByText(/No drones are linked to this task yet/i)
     ).toBeTruthy();
 
     const selectEl = within(assocRegion).getByLabelText(
@@ -738,7 +738,7 @@ describe("Phase 7E — Manual UAV-to-Fictional-Task Associations & Synchronizati
 
     const uavTaskLinks = screen.getByLabelText("Linked work items");
     expect(within(uavTaskLinks).getByText("Ready Task")).toBeTruthy();
-    expect(within(uavTaskLinks).getByText(/Manage in Mission Management/i)).toBeTruthy();
+    expect(within(uavTaskLinks).getByText(/Manage in Missions/i)).toBeTruthy();
 
     // Unassigned Standby-01 shows clear unassigned message without querying missions
     fireEvent.click(screen.getByText("Standby-01"));

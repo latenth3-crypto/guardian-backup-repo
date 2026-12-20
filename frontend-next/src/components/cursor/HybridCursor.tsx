@@ -12,7 +12,6 @@ export function HybridCursor() {
 
   const hoveredDroneId = useAuroraStore((s) => s.hoveredDroneId);
   const hoveredControl = useAuroraStore((s) => s.hoveredControl);
-  const reducedMotion = useAuroraStore((s) => s.reducedMotion);
 
   const isReticle = hoveredDroneId !== null || hoveredControl;
 
@@ -35,7 +34,7 @@ export function HybridCursor() {
     const tick = () => {
       const targetX = cursorState.clientX;
       const targetY = cursorState.clientY;
-      const factor = reducedMotion ? 1 : 0.28;
+      const factor = 0.28;
 
       curX += (targetX - curX) * factor;
       curY += (targetY - curY) * factor;
@@ -58,7 +57,7 @@ export function HybridCursor() {
       window.cancelAnimationFrame(rafId);
       document.documentElement.classList.remove("aurora-custom-cursor");
     };
-  }, [reducedMotion]);
+  }, []);
 
   if (!enabled) return null;
 

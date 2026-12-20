@@ -449,7 +449,7 @@ describe("Phase 7F — Cross-Workspace Integration & Synchronization Hardening",
       expect(selectGisTasks(useAuroraStore.getState(), "MSN-A").byId["task-a1"]?.associations).toEqual([]);
     });
     expect(
-      within(gisSection).getByText(/No virtual UAVs are linked to this work item yet/i)
+      within(gisSection).getByText(/No drones are linked to this task yet/i)
     ).toBeTruthy();
     unmount();
 

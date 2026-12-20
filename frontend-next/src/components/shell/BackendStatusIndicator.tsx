@@ -19,10 +19,12 @@ export function BackendStatusIndicator() {
       : "bg-[var(--aurora-status-offline)]";
 
   const label = isOnline
-    ? "API online"
+    ? health?.is_simulated
+      ? "Simulated"
+      : "Live"
     : isConnecting
       ? "Connecting"
-      : "API offline";
+      : "Disconnected";
 
   return (
     <div
@@ -41,24 +43,14 @@ export function BackendStatusIndicator() {
           {label}
         </span>
 
-        {isOnline && health && (
+        {isOnline && latencyMs !== null && (
           <>
             <span className="hidden text-[var(--aurora-text-muted)] sm:inline">
               ·
             </span>
-            <span className="hidden text-xs whitespace-nowrap text-[var(--aurora-text-secondary)] sm:inline">
-              {health.is_simulated ? "Simulated" : "Live"}
+            <span className="aurora-mono hidden text-[11px] whitespace-nowrap text-[var(--aurora-text-muted)] sm:inline">
+              {latencyMs}ms
             </span>
-            {latencyMs !== null && (
-              <>
-                <span className="hidden text-[var(--aurora-text-muted)] sm:inline">
-                  ·
-                </span>
-                <span className="aurora-mono hidden text-[11px] whitespace-nowrap text-[var(--aurora-text-muted)] sm:inline">
-                  {latencyMs}ms
-                </span>
-              </>
-            )}
           </>
         )}
       </div>

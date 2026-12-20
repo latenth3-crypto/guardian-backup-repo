@@ -13,7 +13,6 @@ const WORKSPACE_POLL_MS = 15_000;
 export function WorkspaceHost() {
   const swarmPhase = useAuroraStore((s) => s.swarmPhase);
   const selectedDroneId = useAuroraStore((s) => s.selectedDroneId);
-  const reducedMotion = useAuroraStore((s) => s.reducedMotion);
   const refreshWorkspaceData = useAuroraStore((s) => s.refreshWorkspaceData);
   const cancelWorkspaceRequests = useAuroraStore(
     (s) => s.cancelWorkspaceRequests
@@ -44,9 +43,7 @@ export function WorkspaceHost() {
     <div className="pointer-events-none absolute inset-2 z-20 md:inset-3">
       <div
         key={selectedDroneId}
-        className={`relative h-full w-full ${
-          reducedMotion ? "" : "aurora-workspace-enter"
-        }`}
+        className="relative h-full w-full aurora-workspace-enter"
       >
         {selectedDroneId === "COMMAND" && <CommandWorkspace />}
         {selectedDroneId === "FLEET" && <FleetWorkspace />}

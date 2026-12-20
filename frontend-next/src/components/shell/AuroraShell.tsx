@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { useEffect, useRef } from "react";
 import { HybridCursor } from "@/components/cursor/HybridCursor";
 import { AuroraWordmark } from "@/components/landing/AuroraWordmark";
+import { CelestialBackdrop } from "@/components/shell/CelestialBackdrop";
 import {
   CommandStatusBar,
   CommandStatusPanel,
@@ -33,7 +34,6 @@ export function AuroraShell() {
   const backendError = useAuroraStore((s) => s.backendError);
   const webgl = useAuroraStore((s) => s.webgl);
   const webglContextLost = useAuroraStore((s) => s.webglContextLost);
-  const reducedMotion = useAuroraStore((s) => s.reducedMotion);
 
   const swarmPhase = useAuroraStore((s) => s.swarmPhase);
   const wordmarkVisible = useAuroraStore((s) => s.wordmarkVisible);
@@ -44,7 +44,6 @@ export function AuroraShell() {
   const qualityTier = useAuroraStore((s) => s.qualityTier);
 
   const setWebGL = useAuroraStore((s) => s.setWebGL);
-  const setReducedMotion = useAuroraStore((s) => s.setReducedMotion);
   const checkBackendHealth = useAuroraStore((s) => s.checkBackendHealth);
   const beginInitialization = useAuroraStore((s) => s.beginInitialization);
   const setMobileNavOpen = useAuroraStore((s) => s.setMobileNavOpen);
@@ -57,14 +56,6 @@ export function AuroraShell() {
 
   useEffect(() => {
     setWebGL(detectWebGLCapability());
-
-    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReducedMotion(motionQuery.matches);
-
-    const onMotionChange = (event: MediaQueryListEvent) => {
-      setReducedMotion(event.matches);
-    };
-    motionQuery.addEventListener("change", onMotionChange);
 
     const onPointerMove = (e: PointerEvent) => {
       if (e.pointerType === "touch") return;
@@ -93,12 +84,11 @@ export function AuroraShell() {
     }, HEALTH_POLL_INTERVAL_MS);
 
     return () => {
-      motionQuery.removeEventListener("change", onMotionChange);
       window.removeEventListener("pointermove", onPointerMove);
       document.removeEventListener("mouseleave", onPointerLeave);
       window.clearInterval(intervalId);
     };
-  }, [checkBackendHealth, setReducedMotion, setWebGL]);
+  }, [checkBackendHealth, setWebGL]);
 
   // Pre-sync verified operational endpoints as soon as swarm activates for Overview readiness
   useEffect(() => {
@@ -134,17 +124,14 @@ export function AuroraShell() {
           ? "Command operational status active."
           : "Operational overview active. Select a workspace from the navigation sidebar."
       : swarmPhase === "assembled"
-        ? "Swarm formation assembled. Select Initialize swarm to begin."
+        ? "Swarm formation ready. Select Initialize Swarm to begin."
         : swarmPhase === "returning"
           ? "Restoring 3D swarm overview."
           : "";
 
   return (
-    <div
-      className={`relative flex h-dvh w-screen flex-col overflow-hidden bg-[var(--aurora-bg-void)] text-[var(--aurora-text-primary)] ${
-        reducedMotion ? "aurora-reduced-motion" : ""
-      }`}
-    >
+    <div className="relative flex h-dvh w-screen flex-col overflow-hidden bg-[var(--aurora-bg-void)] text-[var(--aurora-text-primary)]">
+      <CelestialBackdrop subdued={swarmPhase === "active"} />
       <HybridCursor />
 
       <div role="status" aria-live="polite" className="sr-only">
@@ -162,7 +149,6 @@ export function AuroraShell() {
         <AuroraWordmark
           visible={wordmarkVisible}
           exiting={swarmPhase === "initializing"}
-          reducedMotion={reducedMotion}
         />
       )}
 
@@ -205,7 +191,7 @@ export function AuroraShell() {
               </button>
             )}
 
-            <span className="truncate text-xs font-semibold tracking-[0.12em] whitespace-nowrap text-[var(--aurora-text-primary)] sm:text-sm">
+            <span className="aurora-display truncate text-sm font-semibold tracking-tight whitespace-nowrap text-[var(--aurora-text-primary)] sm:text-base">
               GUARDIAN GIS
             </span>
             <span className="hidden h-3.5 w-px bg-[var(--aurora-border-hairline)] sm:inline-block" />
@@ -217,7 +203,7 @@ export function AuroraShell() {
                     ? "Command operational status"
                     : "Operational overview"
                 : swarmPhase === "initializing"
-                  ? "Deploying swarm"
+                  ? "Initializing swarm"
                   : swarmPhase === "returning"
                     ? "Restoring overview"
                     : swarmPhase === "assembled"
@@ -253,9 +239,7 @@ export function AuroraShell() {
       {/* Main Content Band: Persistent Sidebar + Full-Viewport Operational Workspace */}
       <div
         className={`pointer-events-none relative z-10 flex min-h-0 flex-1 overflow-hidden ${
-          swarmPhase === "active" && !reducedMotion
-            ? "aurora-workspace-enter"
-            : ""
+          swarmPhase === "active" ? "aurora-workspace-enter" : ""
         }`}
       >
         {swarmPhase === "active" && (
@@ -282,15 +266,12 @@ export function AuroraShell() {
             <div className="min-h-[1px]" />
           )}
 
-          {/* Stage 3 Entry Action (coordinated with monumental wordmark) */}
           {swarmPhase !== "active" && (
             <div
               className={`mt-auto mb-8 flex flex-col items-center text-center ${
-                reducedMotion
-                  ? "transition-opacity duration-150 ease-out"
-                  : swarmPhase === "initializing"
-                    ? "transition-all duration-[520ms] ease-[cubic-bezier(0.4,0,0.2,1)]"
-                    : "transition-all duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
+                swarmPhase === "initializing"
+                  ? "transition-all duration-[520ms] ease-[cubic-bezier(0.4,0,0.2,1)]"
+                  : "transition-all duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
               } ${
                 wordmarkVisible &&
                 swarmPhase !== "initializing" &&
@@ -307,7 +288,7 @@ export function AuroraShell() {
                 onClick={beginInitialization}
                 onMouseEnter={() => setHoveredControl(true)}
                 onMouseLeave={() => setHoveredControl(false)}
-                className={`pointer-events-auto cursor-pointer border px-8 py-3 text-xs font-semibold tracking-[0.18em] uppercase transition-all duration-300 ${
+                className={`pointer-events-auto cursor-pointer border px-8 py-3 text-sm font-medium tracking-[0.02em] transition-all duration-300 ${
                   swarmPhase === "assembled"
                     ? "aurora-glass text-[var(--aurora-text-primary)] hover:border-white/40 hover:bg-white/[0.11]"
                     : swarmPhase === "initializing"
@@ -317,7 +298,7 @@ export function AuroraShell() {
               >
                 {swarmPhase === "initializing"
                   ? "Initializing swarm..."
-                  : "Initialize swarm"}
+                  : "Initialize Swarm"}
               </button>
             </div>
           )}
@@ -378,36 +359,10 @@ export function AuroraShell() {
         </div>
 
         <div className="flex items-center gap-3 sm:gap-4">
-          <span>
-            Renderer:{" "}
-            <span className="font-medium text-[var(--aurora-text-primary)]">
-              {webglLabel}
-            </span>
-          </span>
-          <span className="text-[var(--aurora-text-muted)]">·</span>
-          <span>
-            Motion:{" "}
-            <button
-              type="button"
-              aria-pressed={reducedMotion}
-              onClick={() => setReducedMotion(!reducedMotion)}
-              onMouseEnter={() => setHoveredControl(true)}
-              onMouseLeave={() => setHoveredControl(false)}
-              className="pointer-events-auto cursor-pointer font-medium text-[var(--aurora-text-primary)] underline-offset-4 hover:underline"
-              aria-label="Toggle reduced motion mode"
-            >
-              {reducedMotion ? "Reduced" : "Standard"}
-            </button>
-          </span>
           {health?.version && (
-            <>
-              <span className="hidden text-[var(--aurora-text-muted)] md:inline">
-                ·
-              </span>
-              <span className="aurora-mono hidden text-[11px] md:inline">
-                v{health.version}
-              </span>
-            </>
+            <span className="aurora-mono hidden text-[11px] md:inline">
+              v{health.version}
+            </span>
           )}
         </div>
       </footer>

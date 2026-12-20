@@ -18,7 +18,6 @@ export interface SwarmParticleUniforms {
 interface SwarmParticlesProps {
   motionRef: React.MutableRefObject<SwarmParticleUniforms>;
   responsiveScale: number;
-  reducedMotion: boolean;
   qualityTier: QualityTier;
   isPortrait: boolean;
 }
@@ -164,7 +163,6 @@ function seededRandom(seed: number): number {
 export function SwarmParticles({
   motionRef,
   responsiveScale,
-  reducedMotion,
   qualityTier,
   isPortrait,
 }: SwarmParticlesProps) {
@@ -344,9 +342,9 @@ export function SwarmParticles({
 
     ambientMaterial.uniforms.uTime.value = t;
     ambientMaterial.uniforms.uPulse.value = m.pulseWave;
-    ambientMaterial.uniforms.uReducedMotion.value = reducedMotion ? 1.0 : 0.0;
+    ambientMaterial.uniforms.uReducedMotion.value = 0.0;
     ambientMaterial.uniforms.uPointerActive.value =
-      cursorState.active && !reducedMotion ? 1.0 : 0.0;
+      cursorState.active ? 1.0 : 0.0;
     ambientMaterial.uniforms.uPixelRatio.value = state.gl.getPixelRatio();
     ambientMaterial.uniforms.uPointer.value.set(
       cursorState.ndcX,

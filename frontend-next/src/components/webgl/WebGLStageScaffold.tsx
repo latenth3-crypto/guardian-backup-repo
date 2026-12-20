@@ -123,6 +123,7 @@ export function WebGLStageScaffold() {
           antialias: qualityTier !== "low",
           alpha: true,
           powerPreference: "high-performance",
+          toneMappingExposure: 1.22,
         }}
         onCreated={handleCreated}
         onPointerMissed={() => {

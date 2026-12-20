@@ -601,7 +601,7 @@ describe("Phase 7D — Mission Management GIS Task, Preset, Proposal & History I
     const gisSection = screen.getByRole("region", { name: "Mission GIS extension workflows" });
 
     // Switch to Demonstration Presets -> error state -> empty state -> ready preset
-    fireEvent.click(within(gisSection).getByRole("tab", { name: /Demonstration Presets/i }));
+    fireEvent.click(within(gisSection).getByRole("tab", { name: /Presets/i }));
     await waitFor(() => {
       expect(within(gisSection).getByText(/Preset store busy/i)).toBeTruthy();
     });
@@ -626,10 +626,10 @@ describe("Phase 7D — Mission Management GIS Task, Preset, Proposal & History I
     });
     expect(selectGisTasks(useAuroraStore.getState(), "MSN-A").items).toHaveLength(0);
 
-    // Jump to Suggested Plans tab
-    fireEvent.click(within(gisSection).getByRole("button", { name: "Open in Suggested Plans" }));
+    // Jump to Proposed Plans tab
+    fireEvent.click(within(gisSection).getByRole("button", { name: "Open in Proposed Plans" }));
     await waitFor(() => {
-      expect(within(gisSection).getByText(/Suggested Plan: desk-review v1/i)).toBeTruthy();
+      expect(within(gisSection).getByText(/Proposed Plan: desk-review v1/i)).toBeTruthy();
     });
 
     // Draft proposal cannot be approved directly yet
@@ -819,7 +819,7 @@ describe("Phase 7D — Mission Management GIS Task, Preset, Proposal & History I
     // Switch to Mission Beta WHILE still on Revision History -> must never fetch Mission A's UUID under Mission B
     fireEvent.click(screen.getByText("Mission Beta"));
     await waitFor(() => {
-      expect(within(gisSection).getByRole("tab", { name: /Work Items/i }).textContent).toContain("1");
+      expect(within(gisSection).getByRole("tab", { name: /Tasks/i }).textContent).toContain("1");
     });
     expect(
       historyUrls.some(
@@ -830,7 +830,7 @@ describe("Phase 7D — Mission Management GIS Task, Preset, Proposal & History I
     ).toBe(false);
 
     // Switch back to Mission Alpha -> trigger slow MSN-A task fetch -> switch immediately to MSN-B
-    fireEvent.click(within(gisSection).getByRole("tab", { name: /Work Items/i }));
+    fireEvent.click(within(gisSection).getByRole("tab", { name: /Tasks/i }));
     fireEvent.click(screen.getByText("Mission Alpha"));
     await waitFor(() => {
       expect(within(gisSection).getByRole("button", { name: "Syncing tasks..." })).toBeTruthy();
